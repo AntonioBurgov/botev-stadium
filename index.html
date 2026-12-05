@@ -179,7 +179,7 @@ a{color:inherit}
 <footer class="foot"><div class="wrap"><span>Стадион „Христо Ботев“, Пловдив</span><span>Демо концепция за онлайн избор на място, не е официалният сайт на клуба. Няма реално плащане.</span></div></footer>
 
 <style>
-.pl{position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);opacity:0;visibility:hidden;overflow:hidden;background:#000}
+.pl{position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);opacity:0;visibility:hidden;overflow:hidden;background:#000}
 .pl.on{opacity:1;visibility:visible}
 .pl.morph .bar,.pl.morph .sheet,.pl.morph .co{opacity:0!important;pointer-events:none!important}
 .bar{transition:opacity .35s}
@@ -213,18 +213,31 @@ a{color:inherit}
 /* phone held upright: the film fills the whole screen, cropped at the sides, never stretched */
 .pl:not(.buy) .stage{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%)}
 /* phone held upright: the player turns sideways and fills the screen; the visitor turns the phone */
-.pl.rot .stage{width:var(--rw);height:var(--rh);transform:translate(-50%,-50%) rotate(90deg)}
-.pl.rot .bar{top:0;padding:8px 12px;background:linear-gradient(#000b,#0000)}
-.pl.rot .sheet{left:auto;right:12px;top:auto;bottom:12px;width:min(370px,calc(100% - 24px));transform:translateY(12px);padding:14px 14px 12px;background:#141412eb}
-.pl.rot .sheet.on{transform:none}
-.pl.rot .sheet h3{font-size:20px}.pl.rot .sheet p{font-size:13px;margin-top:4px}.pl.rot .sheet .row{margin-top:10px;flex-wrap:nowrap}
-.pl.rot .sheet .price{flex-basis:auto;font-size:20px;flex:none}.pl.rot .sheet .price span{display:none}.pl.rot .sheet .btn{min-height:44px;padding:0 14px;font-size:14px;flex:none}
-.turn{position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#0e0e0dd9;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;cursor:pointer}
-.turn.on{opacity:1;visibility:visible;transition:opacity .4s}
-.turn svg{width:84px;height:84px;color:var(--y);animation:tp 2.2s ease-in-out infinite}
-@keyframes tp{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.pl.land .bar{top:0;padding:8px 12px;background:linear-gradient(#000b,#0000)}
+.pl.land .sheet{left:auto;right:12px;top:auto;bottom:12px;width:min(370px,calc(100% - 24px));transform:translateY(12px);padding:14px 14px 12px;background:#141412eb}
+.pl.land .sheet.on{transform:none}
+.pl.land .sheet h3{font-size:20px}.pl.land .sheet p{font-size:13px;margin-top:4px}.pl.land .sheet .row{margin-top:10px;flex-wrap:nowrap}
+.pl.land .sheet .price{flex-basis:auto;font-size:20px;flex:none}.pl.land .sheet .price span{display:none}.pl.land .sheet .btn{min-height:44px;padding:0 14px;font-size:14px;flex:none}
+/* iPhone: the top strip belongs to Safari (a tap there brings its bars back), so the controls sit a little lower */
+.pl.iosfull .bar{padding-top:24px}.pl.iosfull .sheet{bottom:20px}
+/* upright phone: like the reference demo, a full cover asking to turn the phone */
+.turn{position:absolute;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:6px;padding:24px;text-align:center;background:#0e0e0d;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.turn.on{opacity:1;visibility:visible;transition:opacity .35s}
+.turn i{display:block;width:46px;height:78px;margin:0 auto 22px;border:2px solid var(--y);border-radius:10px;animation:tp 2.2s ease-in-out infinite}
+@keyframes tp{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 .turn strong{font:600 26px Oswald,sans-serif;letter-spacing:.01em}
-.turn span{color:#cfcbbf;font-size:15px;max-width:26ch}
+.turn span{color:#cfcbbf;font-size:15px;max-width:28ch}
+.turn button{margin-top:22px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#ffffff14;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+/* iPhone on its side: Safari has no full screen for pages, so one swipe up folds its bars away */
+html.ios-sw,html.ios-sw body{height:auto!important;overflow:visible!important;overscroll-behavior:none}
+html.ios-sw body{min-height:calc(100vh + 45vh)!important}
+.probe{position:fixed;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
+.swipe{position:absolute;inset:0;z-index:9;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse 46% 42% at 50% 50%,#0009,#0000 100%)}
+.swipe.on{opacity:1}
+.swipe div{display:grid;justify-items:center;gap:12px;font-weight:600;font-size:17px;text-shadow:0 1px 10px #0008}
+.swipe i{position:relative;display:block;width:26px;height:42px;border:2px solid #fff;border-radius:999px}
+.swipe i::after{content:"";position:absolute;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;animation:sup 1.6s ease-in-out infinite}
+@keyframes sup{0%{top:26px;opacity:0}20%{opacity:1}80%{top:6px;opacity:1}100%{top:4px;opacity:0}}
 @media(max-width:480px){.sheet .row .btn{flex:1}.sheet .price{flex-basis:100%}}
 .hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:12px 16px;border-radius:12px;background:#0e0e0de6;font-size:14px;text-align:center}
 @media (orientation:portrait) and (max-width:600px){.hint.on{display:block}}
@@ -235,7 +248,8 @@ a{color:inherit}
 .pl.buy .co{display:block}
 .pl.buy .sheet{display:none}
 @media(max-width:860px){.pl.buy{grid-template-columns:1fr;grid-template-rows:calc(56.25vw + 68px) minmax(0,1fr)}}
-@media(max-width:860px) and (orientation:landscape){.pl.buy{grid-template-rows:minmax(200px,45%) minmax(0,1fr)}}
+@media(max-width:860px) and (orientation:landscape){.pl.buy{grid-template-columns:minmax(0,1fr) minmax(300px,1fr);grid-template-rows:minmax(0,1fr)}}
+@media(max-height:520px){.pl.buy .bar{gap:8px}.pl.buy .dots{gap:2px}.pl.buy .dots li{font-size:0;padding:5px;background:none}.pl.buy .dots li.cur{font-size:13px;padding:6px 10px;background:var(--y)}}
 .co h2{font-size:clamp(28px,3vw,38px);margin:6px 0 18px}
 .sum{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:22px}
 .sum dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0}
@@ -278,10 +292,12 @@ form .bad input{border-color:#ff8b7a}form .bad .err{display:block}
     </div>
   </div>
   <div class="turn" id="turn" role="status">
-    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5"/><path d="M28 51h8"/></svg>
+    <i aria-hidden="true"></i>
     <strong>Завърти телефона</strong>
-    <span>Филмът е хоризонтален. Обърни телефона настрани за цял екран.</span>
+    <span>Стадионът се вижда най-добре хоризонтално</span>
+    <button type="button" id="tClose">Назад към сайта</button>
   </div>
+  <div class="swipe" id="swipe" aria-hidden="true"><div><i></i>Плъзни нагоре за цял екран</div></div>
   <aside class="co" id="co">
     <div class="head"><small class="note">Стъпка 5 от 5</small><h2>Твоят билет</h2></div>
     <div class="sum">
@@ -329,22 +345,46 @@ function box(W,H,mode,top){const s=mode==='cover'?Math.max(W/16,H/9):Math.min(W/
 function setV(b){Object.assign(v.style,{left:b.l+'px',top:b.t+'px',width:b.w+'px',height:b.h+'px'});pl.style.setProperty('--vb',(b.t+b.h)+'px')}
 function setPl(r){Object.assign(pl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
 function anim(on){const t=['left','top','width','height'].map(p=>`${p} ${DUR}ms ${EASE}`).join(',');pl.style.transition=(on?t+',':'')+'opacity .4s ease';v.style.transition=on?t:'none';stage.style.transition=on?`width ${DUR}ms ${EASE},height ${DUR}ms ${EASE},transform ${DUR}ms ${EASE}`:'none'}
-const tall=()=>portrait()&&!pl.classList.contains('buy');
-// turn the player sideways on an upright phone: the stage becomes a landscape screen (height x width)
-function rot(on){if(on){pl.style.setProperty('--rw',innerHeight+'px');pl.style.setProperty('--rh',innerWidth+'px')}pl.classList.toggle('rot',on)}
-function target(){return tall()?box(innerHeight,innerWidth,'cover',false):box(stage.clientWidth,stage.clientHeight,'contain',portrait())}
-function fitV(){if(!pl.classList.contains('full'))return;v.style.transition=stage.style.transition='none';rot(tall());setV(target())}
-const turn=$('turn');let turnT=0;
-function showTurn(){clearTimeout(turnT);turn.classList.add('on');turnT=setTimeout(()=>turn.classList.remove('on'),3200)}
-turn.addEventListener('click',()=>{clearTimeout(turnT);turn.classList.remove('on')});
-addEventListener('orientationchange',()=>{turn.classList.remove('on')});
-let growing=false,fsMode=false;
-function grow(){setPl({left:0,top:0,width:innerWidth,height:innerHeight});const t=tall();rot(t);setV(t?box(innerHeight,innerWidth,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));return t}
+// Phones, done the way the reference demo does it:
+// - upright phone: a full cover asks to turn the phone; the film waits
+// - Android (any browser that allows full screen): on the tap, full screen and locked sideways
+// - iPhone: no full screen for pages, so on its side one swipe up hides Safari's bars, then the page stops scrolling
+const isPhone=/iPhone|Android.+Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600);
+const topLevel=window.self===window.top;
+const fsApi=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!root.requestFullscreen;
+const isIOS=isPhone&&!fsApi;
+const land=()=>innerWidth>innerHeight;
+const phoneLand=()=>isPhone&&land()&&!pl.classList.contains('buy');
+function vbox(W,H){return phoneLand()?box(W,H,'cover',false):box(W,H,'contain',portrait())}
+let growing=false,fsMode=false,wantPlay=false;
+function fitV(){if(!pl.classList.contains('full'))return;v.style.transition='none';pl.classList.toggle('land',phoneLand());setV(vbox(stage.clientWidth,stage.clientHeight));syncTurn();iosSync()}
+function grow(){setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(vbox(innerWidth,innerHeight))}
 addEventListener('resize',()=>{if(growing)grow();else fitV()});
-// Phones, page opened on its own (not inside another page): go truly full screen and lock the
-// screen sideways, so turning the phone does not flip the page. iPhones do not allow this; there
-// the film is turned sideways by the page itself instead.
-const canLock=()=>window.self===window.top&&!!root.requestFullscreen&&!!(screen.orientation&&screen.orientation.lock)&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;
+addEventListener('orientationchange',()=>setTimeout(()=>{if(!growing)fitV()},400));
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(!growing)fitV()});
+const turn=$('turn'),swipe=$('swipe');
+function syncTurn(){
+  const need=pl.classList.contains('on')&&!pl.classList.contains('morph')&&isPhone&&portrait()&&!pl.classList.contains('buy');
+  turn.classList.toggle('on',need);
+  if(need){if(!v.paused)v.pause()}else if(wantPlay&&v.paused&&pl.classList.contains('on')){const p=v.play();if(p)p.catch(()=>{})}
+}
+const probe=document.createElement('div');probe.className='probe';document.body.appendChild(probe);
+let swDone=false,swT=0,swOff=0,locked=false;
+const stopMove=e=>{if(!pl.classList.contains('buy'))e.preventDefault()};
+function lockMove(on){if(on===locked)return;locked=on;if(on)document.addEventListener('touchmove',stopMove,{passive:false});else document.removeEventListener('touchmove',stopMove,{passive:false})}
+function iosSync(){
+  const active=isIOS&&topLevel&&pl.classList.contains('full')&&land();
+  root.classList.toggle('ios-sw',active);
+  if(!active){lockMove(false);swipe.classList.remove('on');pl.classList.remove('iosfull');if(pl.classList.contains('on'))root.style.overflow='hidden';return}
+  root.style.overflow='';
+  const full=innerHeight>=probe.offsetHeight-2;
+  lockMove(full);pl.classList.toggle('iosfull',full);
+  if(full){swDone=true;clearTimeout(swT);clearTimeout(swOff);swipe.classList.remove('on');return}
+  if(swDone||swT)return;
+  swT=setTimeout(()=>{if(swDone)return;swipe.classList.add('on');swOff=setTimeout(()=>{swDone=true;swipe.classList.remove('on')},6000)},900);
+}
+addEventListener('scroll',()=>{if(isIOS&&pl.classList.contains('full'))iosSync()},{passive:true});
+const canLock=()=>topLevel&&isPhone&&fsApi&&!!(screen.orientation&&screen.orientation.lock);
 function lockTo(o){if(fsMode)try{screen.orientation.lock(o).catch(()=>{})}catch(e){}}
 function leaveFs(){if(!fsMode)return;fsMode=false;try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsMode){fsMode=false;try{screen.orientation.unlock()}catch(e){}}});
@@ -359,18 +399,18 @@ function show(i){
 }
 function hide(){sheet.classList.remove('on')}
 function tick(){
-  if(next<STOPS.length&&v.currentTime>=STOPS[next].t){v.pause();show(next);next++;return}
+  if(next<STOPS.length&&v.currentTime>=STOPS[next].t){v.pause();wantPlay=false;show(next);next++;return}
   if(v.currentTime>=END){toCheckout();return}
   raf=requestAnimationFrame(tick);
 }
-function play(){hide();cancelAnimationFrame(raf);const p=v.play();if(p)p.catch(()=>{v.muted=true;setSnd();v.play().catch(()=>{})});raf=requestAnimationFrame(tick);drawDots(Math.min(next,4),next)}
+function play(){hide();cancelAnimationFrame(raf);wantPlay=true;const p=v.play();if(p)p.catch(()=>{v.muted=true;setSnd();v.play().catch(()=>{})});raf=requestAnimationFrame(tick);drawDots(Math.min(next,4),next)}
 function goTo(i){ // show stop i (paused)
-  cancelAnimationFrame(raf);v.pause();if(pl.classList.contains('buy'))lockTo('landscape');pl.classList.remove('buy');fitV();
+  cancelAnimationFrame(raf);v.pause();wantPlay=false;if(pl.classList.contains('buy'))lockTo('landscape');pl.classList.remove('buy');fitV();
   if(i<0){next=0;v.currentTime=0;play();return}
   v.currentTime=STOPS[i].t;next=i+1;show(i);
 }
 function toCheckout(){
-  cancelAnimationFrame(raf);v.pause();v.currentTime=END;hide();next=STOPS.length;stop=4;
+  cancelAnimationFrame(raf);v.pause();wantPlay=false;v.currentTime=END;hide();next=STOPS.length;stop=4;
   pl.classList.add('buy');lockTo('portrait');fitV();drawDots(4,4);co.classList.remove('ok');co.scrollTop=0;
   setTimeout(()=>$('nm').focus({preventScroll:true}),80);
 }
@@ -381,11 +421,11 @@ function open(){
     pl.classList.remove('buy','full');co.classList.remove('ok');next=0;stop=-1;v.currentTime=0;
     // 1) the film appears exactly on top of the photo
     const r=img.getBoundingClientRect();
-    anim(false);rot(false);setPl(r);setV(box(r.width,r.height,'cover',false));pl.style.opacity='0';
+    anim(false);setPl(r);setV(box(r.width,r.height,'cover',false));pl.style.opacity='0';
     pl.classList.add('on','morph');void pl.offsetWidth;pl.style.opacity='1';
     hero.classList.add('playing');play();
     // 2) then it grows smoothly to fill the whole screen
-    later(()=>{anim(true);growing=true;if(grow()||fsMode)showTurn()},420);
+    later(()=>{anim(true);growing=true;grow()},420);
     later(()=>{growing=false;anim(false);pl.style.left=pl.style.top=pl.style.width=pl.style.height='';pl.classList.add('full');pl.classList.remove('morph');fitV();busy=false},420+DUR+40);
   };
   const go=()=>{if(scrollY>2){scrollTo({top:0,behavior:'smooth'});const t0=performance.now(),w=()=>{if(scrollY<2||performance.now()-t0>1200){scrollTo(0,0);start()}else requestAnimationFrame(w)};w()}else start()};
@@ -395,15 +435,17 @@ function open(){
   root.requestFullscreen({navigationUI:'hide'}).then(()=>{fsMode=true;return screen.orientation.lock('landscape')}).then(cont,cont);
   setTimeout(cont,1500);
 }
-function finish(){pl.classList.remove('on','morph','rot','buy','full');pl.style.cssText='';v.style.cssText='';stage.style.cssText='';v.currentTime=0;co.classList.remove('ok');drawDots(0,0);root.style.overflow='';busy=false;if(lastFocus)lastFocus.focus({preventScroll:true})}
+function finish(){pl.classList.remove('on','morph','land','buy','full','iosfull');pl.style.cssText='';v.style.cssText='';stage.style.cssText='';v.currentTime=0;co.classList.remove('ok');drawDots(0,0);root.style.overflow='';busy=false;if(lastFocus)lastFocus.focus({preventScroll:true})}
 function close(){
   if(busy||!pl.classList.contains('on'))return;busy=true;timers.forEach(clearTimeout);timers=[];
-  cancelAnimationFrame(raf);v.pause();hide();
-  if(fsMode){clearTimeout(turnT);turn.classList.remove('on');pl.classList.add('morph');pl.classList.remove('full');pl.style.transition='opacity .35s ease';pl.style.opacity='0';hero.classList.remove('playing');leaveFs();later(finish,600);return}
+  cancelAnimationFrame(raf);v.pause();wantPlay=false;hide();
+  turn.classList.remove('on');swipe.classList.remove('on');lockMove(false);root.classList.remove('ios-sw');pl.classList.remove('iosfull');clearTimeout(swT);swT=0;swDone=false;
+  if(fsMode||portrait()&&isPhone){pl.classList.add('morph');pl.classList.remove('full');pl.style.transition='opacity .35s ease';pl.style.opacity='0';hero.classList.remove('playing');leaveFs();later(finish,600);return}
+  if(scrollY)scrollTo(0,0);
   // shrink back into the photo, then fade to it
-  const wasRot=pl.classList.contains('rot');clearTimeout(turnT);turn.classList.remove('on');pl.classList.add('morph');pl.classList.remove('buy','full');
-  anim(false);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(wasRot?box(innerHeight,innerWidth,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));void pl.offsetWidth;
-  const r=img.getBoundingClientRect();anim(true);rot(false);setPl(r);setV(box(r.width,r.height,'cover',false));
+  const wasLand=pl.classList.contains('land');pl.classList.add('morph');pl.classList.remove('buy','full','land');
+  anim(false);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(wasLand?box(innerWidth,innerHeight,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));void pl.offsetWidth;
+  const r=img.getBoundingClientRect();anim(true);setPl(r);setV(box(r.width,r.height,'cover',false));
   later(()=>{hero.classList.remove('playing');pl.style.opacity='0'},DUR);
   later(finish,DUR+450);
 }
@@ -416,7 +458,7 @@ function setSnd(){$('wave').style.display=v.muted?'none':'';$('snd').setAttribut
 
 document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open()}));
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=a.dataset.go==='top'?document.body:$(a.dataset.go);if(t)t.scrollIntoView({behavior:'smooth'})}));
-$('close').onclick=close;
+$('close').onclick=close;$('tClose').onclick=close;
 $('sGo').onclick=()=>{if(stop===STOPS.length-1)toCheckout();else play()};
 $('sBack').onclick=back;
 $('skip').onclick=toCheckout;
