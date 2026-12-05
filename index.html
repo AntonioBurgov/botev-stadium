@@ -398,12 +398,20 @@ function show(i){
   setTimeout(()=>$('sGo').focus({preventScroll:true}),60);
 }
 function hide(){sheet.classList.remove('on')}
-function tick(){
-  if(next<STOPS.length&&v.currentTime>=STOPS[next].t){v.pause();wantPlay=false;show(next);next++;return}
-  if(v.currentTime>=END){toCheckout();return}
-  raf=requestAnimationFrame(tick);
+// stop exactly on each step: checked every frame, on the film's own time updates and by a timer set for the
+// next stop; if a check comes late (busy phone, page in the background), the film goes back to the exact frame
+let armT=0;
+function check(){
+  if(!wantPlay)return true;
+  if(next<STOPS.length&&v.currentTime>=STOPS[next].t){const t=STOPS[next].t;v.pause();wantPlay=false;clearTimeout(armT);if(v.currentTime-t>.05)v.currentTime=t;show(next);next++;return true}
+  if(v.currentTime>=END){toCheckout();return true}
+  return false;
 }
-function play(){hide();cancelAnimationFrame(raf);wantPlay=true;const p=v.play();if(p)p.catch(()=>{v.muted=true;setSnd();v.play().catch(()=>{})});raf=requestAnimationFrame(tick);drawDots(Math.min(next,4),next)}
+function arm(){clearTimeout(armT);if(!wantPlay||next>=STOPS.length)return;const dt=(STOPS[next].t-v.currentTime)*1000/(v.playbackRate||1);armT=setTimeout(()=>{if(!check())arm()},Math.max(8,dt-25))}
+function tick(){if(check())return;raf=requestAnimationFrame(tick)}
+v.addEventListener('timeupdate',()=>{if(wantPlay)check()});
+v.addEventListener('playing',arm);
+function play(){hide();cancelAnimationFrame(raf);clearTimeout(armT);wantPlay=true;const p=v.play();if(p)p.catch(()=>{v.muted=true;setSnd();v.play().catch(()=>{})});raf=requestAnimationFrame(tick);drawDots(Math.min(next,4),next)}
 function goTo(i){ // show stop i (paused)
   cancelAnimationFrame(raf);v.pause();wantPlay=false;if(pl.classList.contains('buy'))lockTo('landscape');pl.classList.remove('buy');fitV();
   if(i<0){next=0;v.currentTime=0;play();return}
