@@ -338,7 +338,16 @@ const turn=$('turn');let turnT=0;
 function showTurn(){clearTimeout(turnT);turn.classList.add('on');turnT=setTimeout(()=>turn.classList.remove('on'),3200)}
 turn.addEventListener('click',()=>{clearTimeout(turnT);turn.classList.remove('on')});
 addEventListener('orientationchange',()=>{turn.classList.remove('on')});
-addEventListener('resize',fitV);
+let growing=false,fsMode=false;
+function grow(){setPl({left:0,top:0,width:innerWidth,height:innerHeight});const t=tall();rot(t);setV(t?box(innerHeight,innerWidth,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));return t}
+addEventListener('resize',()=>{if(growing)grow();else fitV()});
+// Phones, page opened on its own (not inside another page): go truly full screen and lock the
+// screen sideways, so turning the phone does not flip the page. iPhones do not allow this; there
+// the film is turned sideways by the page itself instead.
+const canLock=()=>window.self===window.top&&!!root.requestFullscreen&&!!(screen.orientation&&screen.orientation.lock)&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;
+function lockTo(o){if(fsMode)try{screen.orientation.lock(o).catch(()=>{})}catch(e){}}
+function leaveFs(){if(!fsMode)return;fsMode=false;try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsMode){fsMode=false;try{screen.orientation.unlock()}catch(e){}}});
 
 function drawDots(cur,done){dots.innerHTML=LABS.map((l,i)=>`<li class="${i===cur?'cur':i<done?'done':''}">${l}</li>`).join('')}
 function show(i){
@@ -356,13 +365,13 @@ function tick(){
 }
 function play(){hide();cancelAnimationFrame(raf);const p=v.play();if(p)p.catch(()=>{v.muted=true;setSnd();v.play().catch(()=>{})});raf=requestAnimationFrame(tick);drawDots(Math.min(next,4),next)}
 function goTo(i){ // show stop i (paused)
-  cancelAnimationFrame(raf);v.pause();pl.classList.remove('buy');fitV();
+  cancelAnimationFrame(raf);v.pause();if(pl.classList.contains('buy'))lockTo('landscape');pl.classList.remove('buy');fitV();
   if(i<0){next=0;v.currentTime=0;play();return}
   v.currentTime=STOPS[i].t;next=i+1;show(i);
 }
 function toCheckout(){
   cancelAnimationFrame(raf);v.pause();v.currentTime=END;hide();next=STOPS.length;stop=4;
-  pl.classList.add('buy');fitV();drawDots(4,4);co.classList.remove('ok');co.scrollTop=0;
+  pl.classList.add('buy');lockTo('portrait');fitV();drawDots(4,4);co.classList.remove('ok');co.scrollTop=0;
   setTimeout(()=>$('nm').focus({preventScroll:true}),80);
 }
 function open(){
@@ -376,20 +385,27 @@ function open(){
     pl.classList.add('on','morph');void pl.offsetWidth;pl.style.opacity='1';
     hero.classList.add('playing');play();
     // 2) then it grows smoothly to fill the whole screen
-    later(()=>{anim(true);setPl({left:0,top:0,width:innerWidth,height:innerHeight});const t=tall();rot(t);setV(t?box(innerHeight,innerWidth,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));if(t)showTurn()},420);
-    later(()=>{anim(false);pl.style.left=pl.style.top=pl.style.width=pl.style.height='';pl.classList.add('full');pl.classList.remove('morph');fitV();busy=false},420+DUR+40);
+    later(()=>{anim(true);growing=true;if(grow()||fsMode)showTurn()},420);
+    later(()=>{growing=false;anim(false);pl.style.left=pl.style.top=pl.style.width=pl.style.height='';pl.classList.add('full');pl.classList.remove('morph');fitV();busy=false},420+DUR+40);
   };
-  if(scrollY>2){scrollTo({top:0,behavior:'smooth'});const t0=performance.now(),w=()=>{if(scrollY<2||performance.now()-t0>1200){scrollTo(0,0);start()}else requestAnimationFrame(w)};w()}else start();
+  const go=()=>{if(scrollY>2){scrollTo({top:0,behavior:'smooth'});const t0=performance.now(),w=()=>{if(scrollY<2||performance.now()-t0>1200){scrollTo(0,0);start()}else requestAnimationFrame(w)};w()}else start()};
+  if(!canLock()){go();return}
+  // full screen first (must happen right on the tap), lock sideways, then start once the screen has settled
+  let done=false;const cont=()=>{if(done)return;done=true;setTimeout(go,350)};
+  root.requestFullscreen({navigationUI:'hide'}).then(()=>{fsMode=true;return screen.orientation.lock('landscape')}).then(cont,cont);
+  setTimeout(cont,1500);
 }
+function finish(){pl.classList.remove('on','morph','rot','buy','full');pl.style.cssText='';v.style.cssText='';stage.style.cssText='';v.currentTime=0;co.classList.remove('ok');drawDots(0,0);root.style.overflow='';busy=false;if(lastFocus)lastFocus.focus({preventScroll:true})}
 function close(){
   if(busy||!pl.classList.contains('on'))return;busy=true;timers.forEach(clearTimeout);timers=[];
   cancelAnimationFrame(raf);v.pause();hide();
+  if(fsMode){clearTimeout(turnT);turn.classList.remove('on');pl.classList.add('morph');pl.classList.remove('full');pl.style.transition='opacity .35s ease';pl.style.opacity='0';hero.classList.remove('playing');leaveFs();later(finish,600);return}
   // shrink back into the photo, then fade to it
   const wasRot=pl.classList.contains('rot');clearTimeout(turnT);turn.classList.remove('on');pl.classList.add('morph');pl.classList.remove('buy','full');
   anim(false);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(wasRot?box(innerHeight,innerWidth,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));void pl.offsetWidth;
   const r=img.getBoundingClientRect();anim(true);rot(false);setPl(r);setV(box(r.width,r.height,'cover',false));
   later(()=>{hero.classList.remove('playing');pl.style.opacity='0'},DUR);
-  later(()=>{pl.classList.remove('on','morph','rot');pl.style.cssText='';v.style.cssText='';stage.style.cssText='';v.currentTime=0;co.classList.remove('ok');drawDots(0,0);root.style.overflow='';busy=false;if(lastFocus)lastFocus.focus({preventScroll:true})},DUR+450);
+  later(finish,DUR+450);
 }
 function back(){
   if(pl.classList.contains('buy')){goTo(STOPS.length-1);return}
