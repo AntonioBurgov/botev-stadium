@@ -210,6 +210,11 @@ a{color:inherit}
 .sheet .price span{font:400 13px Inter,sans-serif;color:var(--mute);display:block}
 @media(min-width:900px){.sheet{left:auto;right:28px;bottom:28px;width:480px;transform:translateY(24px)}.sheet.on{transform:none}}
 @media (orientation:portrait){.bar{top:var(--vb,56.25vw);background:none}.sheet{top:calc(var(--vb,56.25vw) + 74px);bottom:auto;transform:translate(-50%,16px)}}
+/* phone held upright: the film fills the whole screen, cropped at the sides, never stretched */
+.pl.tall .bar{top:0;background:linear-gradient(#000b,#0000)}
+.pl.tall .sheet{top:66px;bottom:auto;transform:translate(-50%,-12px);background:#141412eb;padding:16px 16px 14px}
+.pl.tall .sheet.on{transform:translate(-50%,0)}
+.pl.tall .sheet h3{font-size:22px}.pl.tall .sheet p{font-size:14px;margin-top:6px}.pl.tall .sheet .row{margin-top:12px}
 @media(max-width:480px){.sheet .row .btn{flex:1}.sheet .price{flex-basis:100%}}
 .hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:12px 16px;border-radius:12px;background:#0e0e0de6;font-size:14px;text-align:center}
 @media (orientation:portrait) and (max-width:600px){.hint.on{display:block}}
@@ -309,7 +314,9 @@ function box(W,H,mode,top){const s=mode==='cover'?Math.max(W/16,H/9):Math.min(W/
 function setV(b){Object.assign(v.style,{left:b.l+'px',top:b.t+'px',width:b.w+'px',height:b.h+'px'});pl.style.setProperty('--vb',(b.t+b.h)+'px')}
 function setPl(r){Object.assign(pl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
 function anim(on){const t=['left','top','width','height'].map(p=>`${p} ${DUR}ms ${EASE}`).join(',');pl.style.transition=(on?t+',':'')+'opacity .4s ease';v.style.transition=on?t:'none'}
-function fitV(){if(!pl.classList.contains('full'))return;v.style.transition='none';setV(box(stage.clientWidth,stage.clientHeight,'contain',portrait()))}
+const tall=()=>portrait()&&!pl.classList.contains('buy');
+function target(W,H){return tall()?box(W,H,'cover',false):box(W,H,'contain',portrait())}
+function fitV(){if(!pl.classList.contains('full'))return;v.style.transition='none';pl.classList.toggle('tall',tall());setV(target(stage.clientWidth,stage.clientHeight))}
 addEventListener('resize',fitV);
 
 function drawDots(cur,done){dots.innerHTML=LABS.map((l,i)=>`<li class="${i===cur?'cur':i<done?'done':''}">${l}</li>`).join('')}
@@ -348,7 +355,7 @@ function open(){
     pl.classList.add('on','morph');void pl.offsetWidth;pl.style.opacity='1';
     hero.classList.add('playing');play();
     // 2) then it grows smoothly to fill the whole screen
-    later(()=>{anim(true);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(box(innerWidth,innerHeight,'contain',portrait()))},420);
+    later(()=>{anim(true);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(target(innerWidth,innerHeight))},420);
     later(()=>{anim(false);pl.style.left=pl.style.top=pl.style.width=pl.style.height='';pl.classList.add('full');pl.classList.remove('morph');fitV();busy=false},420+DUR+40);
   };
   if(scrollY>2){scrollTo({top:0,behavior:'smooth'});const t0=performance.now(),w=()=>{if(scrollY<2||performance.now()-t0>1200){scrollTo(0,0);start()}else requestAnimationFrame(w)};w()}else start();
@@ -357,8 +364,8 @@ function close(){
   if(busy||!pl.classList.contains('on'))return;busy=true;timers.forEach(clearTimeout);timers=[];
   cancelAnimationFrame(raf);v.pause();hide();
   // shrink back into the photo, then fade to it
-  pl.classList.add('morph');pl.classList.remove('buy','full');
-  anim(false);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(box(innerWidth,innerHeight,'contain',portrait()));void pl.offsetWidth;
+  const wasTall=pl.classList.contains('tall');pl.classList.add('morph');pl.classList.remove('buy','full','tall');
+  anim(false);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(wasTall?box(innerWidth,innerHeight,'cover',false):box(innerWidth,innerHeight,'contain',portrait()));void pl.offsetWidth;
   const r=img.getBoundingClientRect();anim(true);setPl(r);setV(box(r.width,r.height,'cover',false));
   later(()=>{hero.classList.remove('playing');pl.style.opacity='0'},DUR);
   later(()=>{pl.classList.remove('on','morph');pl.style.cssText='';v.style.cssText='';v.currentTime=0;co.classList.remove('ok');drawDots(0,0);root.style.overflow='';busy=false;if(lastFocus)lastFocus.focus({preventScroll:true})},DUR+450);
