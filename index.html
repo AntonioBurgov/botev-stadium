@@ -124,11 +124,11 @@ a{color:inherit}
 @media(max-width:820px){.view .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band view" id="view"><div class="wrap">
-  <figure><img src="view.jpg" alt="Гледка към терена от Централна трибуна, Блок 5, Ред 10, Място 08" loading="lazy"><figcaption>Гледка от Ред 10 · Място 08</figcaption></figure>
+  <figure><img src="view.jpg" alt="Гледка към терена от Централна трибуна, Блок 5, Ред 09, Място 04" loading="lazy"><figcaption>Гледка от Ред 09 · Място 04</figcaption></figure>
   <div>
     <h2>Знаеш какво ще виждаш, преди да платиш</h2>
     <p>Централна трибуна гледа право към центъра на терена. От Блок 5 виждаш и двете врати, без да въртиш глава.</p>
-    <div class="facts"><div><span>Сектор</span><strong>А</strong></div><div><span>Блок</span><strong>5</strong></div><div><span>Ред · място</span><strong>10 · 08</strong></div></div>
+    <div class="facts"><div><span>Сектор</span><strong>А</strong></div><div><span>Блок</span><strong>5</strong></div><div><span>Ред · място</span><strong>09 · 04</strong></div></div>
     <button type="button" class="btn y" data-start>Виж пътя до мястото</button>
   </div>
 </div></section>
@@ -302,7 +302,7 @@ form .bad input{border-color:#ff8b7a}form .bad .err{display:block}
     <div class="head"><small class="note">Стъпка 5 от 5</small><h2>Твоят билет</h2></div>
     <div class="sum">
       <div class="st">Стадион „Христо Ботев“ · Централна трибуна</div>
-      <dl><div><dt>Сектор</dt><dd>А</dd></div><div><dt>Блок</dt><dd>5</dd></div><div><dt>Ред</dt><dd>10</dd></div><div><dt>Място</dt><dd>08</dd></div><div><dt>Събитие</dt><dd style="font-size:15px">Домакински мач</dd></div></dl>
+      <dl><div><dt>Сектор</dt><dd>А</dd></div><div><dt>Блок</dt><dd>5</dd></div><div><dt>Ред</dt><dd>09</dd></div><div><dt>Място</dt><dd>04</dd></div><div><dt>Събитие</dt><dd style="font-size:15px">Домакински мач</dd></div></dl>
       <div class="tot"><span>Общо за 1 билет</span><strong>€18</strong></div>
     </div>
     <form id="form" novalidate>
@@ -328,12 +328,12 @@ form .bad input{border-color:#ff8b7a}form .bad .err{display:block}
 <script>
 {
 const STOPS=[
- {t:10.2,lab:'Трибуна',ey:'Стадион „Христо Ботев“',ti:'Централна трибуна',p:'Сектор А, срещу центъра на терена. Най-добрата гледка на стадиона.',pr:'от €15',go:'Избери трибуната'},
- {t:13.7,lab:'Блок',ey:'Централна трибуна · Сектор А',ti:'Блок 5',p:'Точно на средната линия. Свободни места: 37 от 240 (примерно).',pr:'от €16',go:'Влез в блока'},
- {t:18.8,lab:'Място',ey:'Блок 5',ti:'Ред 10 · Място 08',p:'Средата на реда, достатъчно високо, за да виждаш целия терен.',pr:'€18',go:'Вземи това място'},
- {t:23.0,lab:'Гледка',ey:'Ред 10 · Място 08',ti:'Гледка от мястото',p:'Така ще виждаш мача от твоята седалка.',pr:'€18',go:'Продължи към билета'}
+ {t:10.0,lab:'Трибуна',ey:'Стадион „Христо Ботев“',ti:'Централна трибуна',p:'Сектор А, срещу центъра на терена. Най-добрата гледка на стадиона.',pr:'от €15',go:'Избери трибуната'},
+ {t:14.2,lab:'Блок',ey:'Централна трибуна · Сектор А',ti:'Блок 5',p:'Точно над тунела на играчите. Свободни места: 37 от 240 (примерно).',pr:'от €16',go:'Влез в блока'},
+ {t:23.4,lab:'Място',ey:'Блок 5',ti:'Ред 09 · Място 04',p:'До пътеката, точно до тунела на играчите, с гледка към целия терен.',pr:'€18',go:'Вземи това място'},
+ {t:26.5,lab:'Гледка',ey:'Ред 09 · Място 04',ti:'Гледка от мястото',p:'Така ще виждаш мача от твоята седалка.',pr:'€18',go:'Продължи към билета'}
 ];
-const END=28.6,LABS=[...STOPS.map(s=>s.lab),'Билет'];
+const END=32.6,LABS=[...STOPS.map(s=>s.lab),'Билет'];
 const $=id=>document.getElementById(id);
 const pl=$('pl'),v=$('vid'),sheet=$('sheet'),co=$('co'),dots=$('dots'),hero=document.querySelector('.hero'),img=hero.querySelector('img'),root=document.documentElement;
 let next=0,stop=-1,raf=0,lastFocus=null,busy=false,timers=[];
@@ -483,7 +483,7 @@ $('form').addEventListener('submit',e=>{
   if(!okN){nm.focus();return}if(!okE){em.focus();return}if(!ag.checked){ag.focus();return}
   const A='ABCDEFGHJKLMNPRSTUVWXYZ23456789';let c='БП-';for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];
   $('dCode').textContent=c;
-  $('dTxt').textContent=nm.value.trim().split(' ')[0]+', мястото ти е запазено: Централна трибуна, Сектор А, Блок 5, Ред 10, Място 08.';
+  $('dTxt').textContent=nm.value.trim().split(' ')[0]+', мястото ти е запазено: Централна трибуна, Сектор А, Блок 5, Ред 09, Място 04.';
   co.classList.add('ok');co.scrollTop=0;$('fin').focus({preventScroll:true});
 });
 drawDots(0,0);
