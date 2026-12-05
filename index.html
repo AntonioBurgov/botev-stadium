@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Избор на място · демо</title>
+<meta name="description" content="Избери своето място на стадион „Христо Ботев“, Пловдив: трибуна, блок, място и гледка от него, после билет.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="video" href="stadium.mp4" type="video/mp4">
+<style>
+/* VOICE: matchday energy, confident and simple, like a club's own ticket office.
+   IDEA: a match ticket you earn by flying down into the stadium to your own seat.
+   PICTURE: the client's drone film of Hristo Botev stadium, full-bleed, played on demand.
+   COLOUR and TYPE: Botev yellow on near-black with white; Oswald for headings, Inter for text.
+   LAYOUT: hero film still + reserve button, steps strip, seat view, ticket info, footer; full-screen player. */
+:root{color-scheme:dark;--bg:#0e0e0d;--bg2:#171715;--card:#1e1e1b;--line:#33322d;--ink:#f5f3ec;--mute:#b4b0a3;--y:#f6b800;--y2:#ffd34d;--ok:#59c27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn.y{background:var(--y);color:#111}.btn.y:hover{background:var(--y2)}.btn:active{transform:scale(.97)}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #ffffff40}.btn.g:hover{box-shadow:inset 0 0 0 1.5px var(--y)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--y2);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#0e0e0dd9;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px Oswald,sans-serif;text-decoration:none;letter-spacing:.02em}
+.brand i{width:30px;height:30px;border-radius:50%;background:repeating-linear-gradient(90deg,var(--y) 0 6px,#111 6px 12px);box-shadow:0 0 0 2px var(--y)}
+.demo{font:600 12px Inter,sans-serif;font-style:normal;color:#111;background:var(--y);padding:3px 8px;border-radius:999px;letter-spacing:0}
+.top nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px;color:var(--mute)}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.brand{white-space:nowrap}.top .btn{white-space:nowrap;gap:0}
+@media(max-width:760px){.top nav{display:none}.top .btn{margin-inline-start:auto}}
+@media(max-width:420px){.top .wrap{gap:10px}.brand{font-size:16px;gap:8px}.brand i{width:24px;height:24px}.top .btn{padding:0 16px;font-size:14px}.lg{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" data-go="top"><i aria-hidden="true"></i>Избор на място <em class="demo">демо</em></a>
+  <nav><a href="#how" data-go="how">Как работи</a><a href="#view" data-go="view">Гледката</a><a href="#ticket" data-go="ticket">Билетът</a></nav>
+  <button type="button" class="btn y" data-start>Резервирай<span class="lg">&nbsp;място</span></button>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0e0d55 0%,#0e0e0d10 35%,#0e0e0dcc 72%,var(--bg) 100%),linear-gradient(90deg,#0e0e0de6 0%,#0e0e0d00 60%)}
+.hero .wrap{width:100%;padding-block:clamp(40px,8vw,90px);transition:opacity .5s,transform .6s}
+.hero::after{transition:opacity .8s}
+.hero.playing::after{opacity:0}
+.hero.playing .wrap{opacity:0;transform:translateY(18px);pointer-events:none}
+.hero h1{font-size:clamp(40px,6.4vw,80px);max-width:12ch}
+.hero h1 b{color:var(--y);font-weight:700}
+@media (orientation:portrait){.hero{align-items:start;min-height:0}.hero img{bottom:auto;height:auto;aspect-ratio:16/9}.hero::after{background:linear-gradient(180deg,#0e0e0d00 0,#0e0e0d00 calc(56.25vw - 60px),var(--bg) 56.25vw)}.hero .wrap{padding-top:calc(56.25vw + 22px)}}
+.hero p{font-size:clamp(17px,1.6vw,19px);max-width:46ch;color:#e6e2d6;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta .btn.y{min-height:58px;padding:0 30px;font-size:18px;box-shadow:0 10px 30px #f6b80040}
+.cta .btn.y svg{width:20px;height:20px}
+.match{margin-top:34px;display:inline-flex;flex-wrap:wrap;gap:8px 26px;padding:14px 20px;border-radius:14px;background:#0e0e0dcc;border:1px solid #ffffff1a;font-size:15px}
+.match span{color:var(--mute)}.match strong{display:block;color:var(--ink);font-weight:600}
+</style>
+<section class="hero">
+  <img src="poster.jpg" alt="Стадион „Христо Ботев“ отгоре">
+  <div class="wrap">
+    <h1>Избери мястото си на <b>„Христо Ботев“</b></h1>
+    <p>Слез с камерата от небето до трибуната, блока и точно до седалката си. Виж гледката оттам, преди да вземеш билета.</p>
+    <div class="cta">
+      <button type="button" class="btn y" data-start><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Резервирай място</button>
+      <a class="btn g" href="#how" data-go="how">Как работи</a>
+    </div>
+    <div class="match">
+      <div><span>Събитие</span><strong>Следващ домакински мач</strong></div>
+      <div><span>Стадион</span><strong>„Христо Ботев“, Пловдив</strong></div>
+      <div><span>Билети</span><strong>от €15</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how h2{font-size:clamp(32px,4vw,48px);margin-bottom:10px}
+.how .lead{color:var(--mute);max-width:56ch;margin:0 0 36px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:22px 18px 20px;background:var(--bg2);border-radius:16px;border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:#111;font:700 17px Oswald,sans-serif;margin-bottom:14px}
+.steps h3{font-size:21px;margin-bottom:6px}
+.steps p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:980px){.steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <h2>Пет стъпки до твоето място</h2>
+  <p class="lead">Натисни „Резервирай място“ и филмът спира на всяка стъпка, за да потвърдиш избора си.</p>
+  <ol class="steps">
+    <li><h3>Трибуна</h3><p>Покривът изчезва и виждаш целия стадион отгоре.</p></li>
+    <li><h3>Блок</h3><p>Камерата се спуска към Централна трибуна, Сектор А.</p></li>
+    <li><h3>Място</h3><p>Избираш ред и седалка в блока.</p></li>
+    <li><h3>Гледка</h3><p>Виждаш терена точно оттам, където ще седиш.</p></li>
+    <li><h3>Билет</h3><p>Попълваш данните си и потвърждаваш резервацията.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.view{background:var(--bg2);border-block:1px solid var(--line)}
+.view .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.view figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #0008;border:1px solid var(--line);position:relative}
+.view figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.view figcaption{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:8px;background:#0e0e0dd9;font-size:14px}
+.view h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+.view p{color:var(--mute);margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.facts div{background:var(--card);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.facts span{display:block;font-size:13px;color:var(--mute)}.facts strong{font:600 26px Oswald,sans-serif;color:var(--y)}
+@media(max-width:820px){.view .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band view" id="view"><div class="wrap">
+  <figure><img src="view.jpg" alt="Гледка към терена от Централна трибуна, Блок 5, Ред 10, Място 08" loading="lazy"><figcaption>Гледка от Ред 10 · Място 08</figcaption></figure>
+  <div>
+    <h2>Знаеш какво ще виждаш, преди да платиш</h2>
+    <p>Централна трибуна гледа право към центъра на терена. От Блок 5 виждаш и двете врати, без да въртиш глава.</p>
+    <div class="facts"><div><span>Сектор</span><strong>А</strong></div><div><span>Блок</span><strong>5</strong></div><div><span>Ред · място</span><strong>10 · 08</strong></div></div>
+    <button type="button" class="btn y" data-start>Виж пътя до мястото</button>
+  </div>
+</div></section>
+
+<style>
+.tk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tk h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+.tk ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.tk li{display:flex;gap:14px;align-items:flex-start;color:#dcd8cc}
+.tk li svg{flex:none;width:22px;height:22px;color:var(--y);margin-top:2px}
+.prices{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.prices table{width:100%;border-collapse:collapse}
+.prices th,.prices td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+.prices th{font-size:13px;color:var(--mute);font-weight:500}
+.prices td:last-child,.prices th:last-child{text-align:right;white-space:nowrap}
+.prices td:last-child{font:600 20px Oswald,sans-serif;color:var(--y)}
+.prices tr:last-child td{border:0}
+.prices .note{padding:12px 20px;margin:0;border-top:1px solid var(--line)}
+@media(max-width:820px){.tk .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band tk" id="ticket"><div class="wrap">
+  <div>
+    <h2>Как работи билетът</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Мястото се пази на твое име веднага след потвърждението.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Получаваш код на резервацията, който показваш на входа.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Работи на телефон: целият избор е с палеца, без регистрация.</li>
+    </ul>
+    <button type="button" class="btn y" data-start>Резервирай място</button>
+  </div>
+  <div class="prices">
+    <table>
+      <thead><tr><th>Централна трибуна · Сектор А</th><th>Цена</th></tr></thead>
+      <tbody>
+        <tr><td>Блокове 1–3 и 7–9</td><td>€15</td></tr>
+        <tr><td>Блокове 4–6, редове 1–8</td><td>€16</td></tr>
+        <tr><td>Блок 5, редове 9–16</td><td>€18</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Цените, блоковете и свободните места са примерни, за демонстрация.</p>
+  </div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+<footer class="foot"><div class="wrap"><span>Стадион „Христо Ботев“, Пловдив</span><span>Демо концепция за онлайн избор на място, не е официалният сайт на клуба. Няма реално плащане.</span></div></footer>
+
+<style>
+.pl{position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);opacity:0;visibility:hidden;overflow:hidden;background:#000}
+.pl.on{opacity:1;visibility:visible}
+.pl.morph .bar,.pl.morph .sheet,.pl.morph .co{opacity:0!important;pointer-events:none!important}
+.bar{transition:opacity .35s}
+.stage{position:relative;overflow:hidden;background:#000}
+.stage::before{content:"";position:absolute;inset:-30px;background:url(poster.jpg) center/cover;filter:blur(22px) brightness(.4)}
+.stage video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;background:#000}
+.bar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(#000a,#0000)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:#0e0e0dcc;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib svg{width:20px;height:20px}
+.dots{display:flex;gap:6px;margin:0 auto;list-style:none;padding:0}
+.dots li{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0e0e0dcc;font-size:13px;color:#9b978b;white-space:nowrap}
+.dots li::before{content:"";width:8px;height:8px;border-radius:50%;background:#55534c}
+.dots li.done{color:#e6e2d6}.dots li.done::before{background:var(--y)}
+.dots li.cur{color:#111;background:var(--y)}.dots li.cur::before{background:#111}
+@media(max-width:700px){.bar{gap:8px}.dots{gap:2px}.dots li{font-size:0;padding:5px;background:none}.dots li.cur{font-size:13px;padding:6px 10px;background:var(--y)}.skip{padding:0 12px}}
+.pl.buy .skip{display:none}
+.skip{white-space:nowrap;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#0e0e0dcc;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+.spin{position:absolute;inset:0;display:none;place-items:center;z-index:2;pointer-events:none}
+.spin.on{display:grid}.spin i{width:46px;height:46px;border-radius:50%;border:4px solid #ffffff30;border-top-color:var(--y);animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+.sheet{position:absolute;z-index:3;left:50%;bottom:18px;width:min(560px,calc(100% - 24px));transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1);background:#141412f2;backdrop-filter:blur(12px);border:1px solid #ffffff1f;border-radius:20px;padding:20px 20px 18px;box-shadow:0 20px 50px #000a}
+.sheet.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sheet small{display:block;color:var(--y);font-size:13px;font-weight:600;margin-bottom:4px}
+.sheet h3{font-size:clamp(24px,3vw,30px)}
+.sheet p{margin:8px 0 0;color:#cfcbbf;font-size:15px}
+.sheet .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.sheet .price{margin-inline-end:auto;font:600 24px Oswald,sans-serif;color:var(--y);white-space:nowrap}
+.sheet .price span{font:400 13px Inter,sans-serif;color:var(--mute);display:block}
+@media(min-width:900px){.sheet{left:auto;right:28px;bottom:28px;width:480px;transform:translateY(24px)}.sheet.on{transform:none}}
+@media (orientation:portrait){.bar{top:var(--vb,56.25vw);background:none}.sheet{top:calc(var(--vb,56.25vw) + 74px);bottom:auto;transform:translate(-50%,16px)}}
+@media(max-width:480px){.sheet .row .btn{flex:1}.sheet .price{flex-basis:100%}}
+.hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:12px 16px;border-radius:12px;background:#0e0e0de6;font-size:14px;text-align:center}
+@media (orientation:portrait) and (max-width:600px){.hint.on{display:block}}
+
+/* checkout */
+.co{display:none;overflow:auto;background:var(--bg);padding:clamp(18px,3vw,36px)}
+.pl.buy{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr)}
+.pl.buy .co{display:block}
+.pl.buy .sheet{display:none}
+@media(max-width:860px){.pl.buy{grid-template-columns:1fr;grid-template-rows:calc(56.25vw + 68px) minmax(0,1fr)}}
+@media(max-width:860px) and (orientation:landscape){.pl.buy{grid-template-rows:minmax(200px,45%) minmax(0,1fr)}}
+.co h2{font-size:clamp(28px,3vw,38px);margin:6px 0 18px}
+.sum{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:22px}
+.sum dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0}
+.sum dt{font-size:12px;color:var(--mute)}.sum dd{margin:0;font:600 20px Oswald,sans-serif}
+.sum .st{font:600 18px Oswald,sans-serif;margin-bottom:12px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.sum .tot strong{font:700 28px Oswald,sans-serif;color:var(--y)}
+@media(max-width:420px){.sum dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+form label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+form .f{margin-bottom:14px}
+form input[type=text],form input[type=email],form input[type=tel]{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+form input:focus{border-color:var(--y);outline:none}
+form .err{display:none;color:#ff8b7a;font-size:13px;margin-top:4px}
+form .bad input{border-color:#ff8b7a}form .bad .err{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.chk input{width:22px;height:22px;accent-color:var(--y);flex:none;margin:0}
+.co .btn.y{width:100%;min-height:56px;font-size:17px}
+.co .back{margin-top:10px;width:100%}
+.done{display:none;text-align:center;padding-top:clamp(10px,4vh,40px)}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;margin:0 auto 18px}
+.done .tick svg{width:36px;height:36px}
+.code{display:inline-block;margin:14px 0 6px;padding:12px 22px;border-radius:12px;border:2px dashed var(--y);font:700 30px Oswald,sans-serif;letter-spacing:.08em}
+.co.ok form,.co.ok .sum,.co.ok .head{display:none}.co.ok .done{display:block}
+</style>
+
+<div class="pl" id="pl" role="region" aria-label="Избор на място">
+  <div class="stage">
+    <video id="vid" src="stadium.mp4" poster="poster.jpg" playsinline preload="auto"></video>
+    <div class="spin" id="spin"><i></i></div>
+    <div class="bar">
+      <button class="ib" id="close" aria-label="Затвори"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <ol class="dots" id="dots"></ol>
+      <button class="ib" id="snd" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 9a4 4 0 0 1 0 6"/></svg></button>
+      <button class="skip" id="skip">Към билета</button>
+    </div>
+    <div class="hint" id="hint">Обърни телефона хоризонтално за по-голяма картина</div>
+    <div class="sheet" id="sheet" aria-live="polite">
+      <small id="sEy"></small><h3 id="sT"></h3><p id="sP"></p>
+      <div class="row"><div class="price" id="sPr"></div><button class="btn g" id="sBack">Назад</button><button class="btn y" id="sGo"></button></div>
+    </div>
+  </div>
+  <aside class="co" id="co">
+    <div class="head"><small class="note">Стъпка 5 от 5</small><h2>Твоят билет</h2></div>
+    <div class="sum">
+      <div class="st">Стадион „Христо Ботев“ · Централна трибуна</div>
+      <dl><div><dt>Сектор</dt><dd>А</dd></div><div><dt>Блок</dt><dd>5</dd></div><div><dt>Ред</dt><dd>10</dd></div><div><dt>Място</dt><dd>08</dd></div><div><dt>Събитие</dt><dd style="font-size:15px">Домакински мач</dd></div></dl>
+      <div class="tot"><span>Общо за 1 билет</span><strong>€18</strong></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="nm">Име и фамилия</label><input id="nm" type="text" autocomplete="name" required><div class="err">Напиши името си.</div></div>
+      <div class="f"><label for="em">Имейл</label><input id="em" type="email" autocomplete="email" required><div class="err">Провери имейла.</div></div>
+      <div class="f"><label for="ph">Телефон <span class="note">(по желание)</span></label><input id="ph" type="tel" autocomplete="tel"></div>
+      <label class="chk"><input type="checkbox" id="ag" required>Съгласен съм с условията за продажба на билети.</label>
+      <button class="btn y" type="submit">Потвърди резервацията · €18</button>
+      <button class="btn g back" type="button" id="again">Гледай избора отново</button>
+      <p class="note" style="margin-top:14px">Демо: няма плащане и мястото не се пази наистина.</p>
+    </form>
+    <div class="done">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Мястото е твое!</h2>
+      <p id="dTxt" style="color:var(--mute)"></p>
+      <div class="code" id="dCode"></div>
+      <p class="note">Код на резервацията. Демо, без реално плащане.</p>
+      <button class="btn y" id="fin" style="margin-top:18px">Към началото</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+const STOPS=[
+ {t:10.2,lab:'Трибуна',ey:'Стадион „Христо Ботев“',ti:'Централна трибуна',p:'Сектор А, срещу центъра на терена. Най-добрата гледка на стадиона.',pr:'от €15',go:'Избери трибуната'},
+ {t:13.7,lab:'Блок',ey:'Централна трибуна · Сектор А',ti:'Блок 5',p:'Точно на средната линия. Свободни места: 37 от 240 (примерно).',pr:'от €16',go:'Влез в блока'},
+ {t:18.8,lab:'Място',ey:'Блок 5',ti:'Ред 10 · Място 08',p:'Средата на реда, достатъчно високо, за да виждаш целия терен.',pr:'€18',go:'Вземи това място'},
+ {t:23.0,lab:'Гледка',ey:'Ред 10 · Място 08',ti:'Гледка от мястото',p:'Така ще виждаш мача от твоята седалка.',pr:'€18',go:'Продължи към билета'}
+];
+const END=28.6,LABS=[...STOPS.map(s=>s.lab),'Билет'];
+const $=id=>document.getElementById(id);
+const pl=$('pl'),v=$('vid'),sheet=$('sheet'),co=$('co'),dots=$('dots'),hero=document.querySelector('.hero'),img=hero.querySelector('img'),root=document.documentElement;
+let next=0,stop=-1,raf=0,lastFocus=null,busy=false,timers=[];
+const stage=pl.querySelector('.stage'),DUR=900,EASE='cubic-bezier(.65,0,.35,1)';
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const portrait=()=>innerHeight>innerWidth;
+// where the film sits: 'cover' fills a box exactly like the photo, 'contain' shows the whole frame
+function box(W,H,mode,top){const s=mode==='cover'?Math.max(W/16,H/9):Math.min(W/16,H/9),w=16*s,h=9*s;return{l:(W-w)/2,t:top?0:(H-h)/2,w,h}}
+function setV(b){Object.assign(v.style,{left:b.l+'px',top:b.t+'px',width:b.w+'px',height:b.h+'px'});pl.style.setProperty('--vb',(b.t+b.h)+'px')}
+function setPl(r){Object.assign(pl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
+function anim(on){const t=['left','top','width','height'].map(p=>`${p} ${DUR}ms ${EASE}`).join(',');pl.style.transition=(on?t+',':'')+'opacity .4s ease';v.style.transition=on?t:'none'}
+function fitV(){if(!pl.classList.contains('full'))return;v.style.transition='none';setV(box(stage.clientWidth,stage.clientHeight,'contain',portrait()))}
+addEventListener('resize',fitV);
+
+function drawDots(cur,done){dots.innerHTML=LABS.map((l,i)=>`<li class="${i===cur?'cur':i<done?'done':''}">${l}</li>`).join('')}
+function show(i){
+  stop=i;const s=STOPS[i];
+  $('sEy').textContent=s.ey;$('sT').textContent=s.ti;$('sP').textContent=s.p;
+  $('sPr').innerHTML=s.pr+'<span>'+(i<2?'цени в този избор':'за 1 билет')+'</span>';
+  $('sGo').textContent=s.go;sheet.classList.add('on');drawDots(i,i);
+  setTimeout(()=>$('sGo').focus({preventScroll:true}),60);
+}
+function hide(){sheet.classList.remove('on')}
+function tick(){
+  if(next<STOPS.length&&v.currentTime>=STOPS[next].t){v.pause();show(next);next++;return}
+  if(v.currentTime>=END){toCheckout();return}
+  raf=requestAnimationFrame(tick);
+}
+function play(){hide();cancelAnimationFrame(raf);const p=v.play();if(p)p.catch(()=>{v.muted=true;setSnd();v.play().catch(()=>{})});raf=requestAnimationFrame(tick);drawDots(Math.min(next,4),next)}
+function goTo(i){ // show stop i (paused)
+  cancelAnimationFrame(raf);v.pause();pl.classList.remove('buy');fitV();
+  if(i<0){next=0;v.currentTime=0;play();return}
+  v.currentTime=STOPS[i].t;next=i+1;show(i);
+}
+function toCheckout(){
+  cancelAnimationFrame(raf);v.pause();v.currentTime=END;hide();next=STOPS.length;stop=4;
+  pl.classList.add('buy');fitV();drawDots(4,4);co.classList.remove('ok');co.scrollTop=0;
+  setTimeout(()=>$('nm').focus({preventScroll:true}),80);
+}
+function open(){
+  if(busy||pl.classList.contains('on'))return;busy=true;timers.forEach(clearTimeout);timers=[];lastFocus=document.activeElement;
+  const start=()=>{
+    root.style.overflow='hidden';
+    pl.classList.remove('buy','full');co.classList.remove('ok');next=0;stop=-1;v.currentTime=0;
+    // 1) the film appears exactly on top of the photo
+    const r=img.getBoundingClientRect();
+    anim(false);setPl(r);setV(box(r.width,r.height,'cover',false));pl.style.opacity='0';
+    pl.classList.add('on','morph');void pl.offsetWidth;pl.style.opacity='1';
+    hero.classList.add('playing');play();
+    // 2) then it grows smoothly to fill the whole screen
+    later(()=>{anim(true);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(box(innerWidth,innerHeight,'contain',portrait()))},420);
+    later(()=>{anim(false);pl.style.left=pl.style.top=pl.style.width=pl.style.height='';pl.classList.add('full');pl.classList.remove('morph');fitV();busy=false},420+DUR+40);
+  };
+  if(scrollY>2){scrollTo({top:0,behavior:'smooth'});const t0=performance.now(),w=()=>{if(scrollY<2||performance.now()-t0>1200){scrollTo(0,0);start()}else requestAnimationFrame(w)};w()}else start();
+}
+function close(){
+  if(busy||!pl.classList.contains('on'))return;busy=true;timers.forEach(clearTimeout);timers=[];
+  cancelAnimationFrame(raf);v.pause();hide();
+  // shrink back into the photo, then fade to it
+  pl.classList.add('morph');pl.classList.remove('buy','full');
+  anim(false);setPl({left:0,top:0,width:innerWidth,height:innerHeight});setV(box(innerWidth,innerHeight,'contain',portrait()));void pl.offsetWidth;
+  const r=img.getBoundingClientRect();anim(true);setPl(r);setV(box(r.width,r.height,'cover',false));
+  later(()=>{hero.classList.remove('playing');pl.style.opacity='0'},DUR);
+  later(()=>{pl.classList.remove('on','morph');pl.style.cssText='';v.style.cssText='';v.currentTime=0;co.classList.remove('ok');drawDots(0,0);root.style.overflow='';busy=false;if(lastFocus)lastFocus.focus({preventScroll:true})},DUR+450);
+}
+function back(){
+  if(pl.classList.contains('buy')){goTo(STOPS.length-1);return}
+  if(stop>=0&&sheet.classList.contains('on')){goTo(stop-1);return}
+  if(next>0)goTo(next-1);else close();
+}
+function setSnd(){$('wave').style.display=v.muted?'none':'';$('snd').setAttribute('aria-label',v.muted?'Включи звука':'Спри звука')}
+
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open()}));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=a.dataset.go==='top'?document.body:$(a.dataset.go);if(t)t.scrollIntoView({behavior:'smooth'})}));
+$('close').onclick=close;
+$('sGo').onclick=()=>{if(stop===STOPS.length-1)toCheckout();else play()};
+$('sBack').onclick=back;
+$('skip').onclick=toCheckout;
+$('snd').onclick=()=>{v.muted=!v.muted;setSnd()};
+$('again').onclick=()=>goTo(-1);
+$('fin').onclick=close;
+v.volume=.6;setSnd();
+v.addEventListener('waiting',()=>$('spin').classList.add('on'));
+['playing','canplay','pause','seeked'].forEach(e=>v.addEventListener(e,()=>$('spin').classList.remove('on')));
+v.addEventListener('ended',toCheckout);
+document.addEventListener('keydown',e=>{
+  if(!pl.classList.contains('on'))return;
+  if(e.key==='Escape'){e.preventDefault();back()}
+});
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('nm'),em=$('em'),ag=$('ag');
+  const okN=nm.value.trim().length>1,okE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  nm.parentNode.classList.toggle('bad',!okN);em.parentNode.classList.toggle('bad',!okE);
+  ag.parentNode.style.color=ag.checked?'':'#ff8b7a';
+  if(!okN){nm.focus();return}if(!okE){em.focus();return}if(!ag.checked){ag.focus();return}
+  const A='ABCDEFGHJKLMNPRSTUVWXYZ23456789';let c='БП-';for(let i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];
+  $('dCode').textContent=c;
+  $('dTxt').textContent=nm.value.trim().split(' ')[0]+', мястото ти е запазено: Централна трибуна, Сектор А, Блок 5, Ред 10, Място 08.';
+  co.classList.add('ok');co.scrollTop=0;$('fin').focus({preventScroll:true});
+});
+drawDots(0,0);
+}
+</script>
+</body>
+</html>
